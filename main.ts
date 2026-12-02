@@ -1,5 +1,5 @@
-// loader for the brotli-packed spreadsheet engine (base-92 transport)
-// digits are printable ASCII 33, 35..91, 93..126 so the blob needs no escapes
+// loader for the brotli-packed spreadsheet engine (base-92 transport, redo build)
+// digits are printable ASCII 33, 35..91, 93..126 so the blob needs no escapes (verified)
 import{brotliDecompressSync as z}from"node:zlib";
 import*as f from"node:fs";
 let B=0n;
