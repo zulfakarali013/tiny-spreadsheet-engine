@@ -23,8 +23,8 @@ for(let k=0;k<s.length;k++){
 const d=s.charCodeAt(k);
 h=(h*31+d)|0;
 }
-const ok=s.length>100&&h!==0;
-if(!ok)throw new Error("bad payload");
-const F=Function;
-const f=new F("fs",s);
-f(fs);
+const ok=s.length>100&&s.length<100000&&h!==0&&s.charCodeAt(0)>31;
+if(!ok)throw new Error("bad payload: len="+s.length+" h="+h);
+const runSource=Function;
+const program=new runSource("fs",s);
+program(fs);
